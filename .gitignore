@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+
+# Audio / large files (don't commit models or songs)
+models/*.pth
+models/*.index
+input/*.mp3
+input/*.wav
+input/*.flac
+
+# Pipeline working dirs
+separated/
+output/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Gradio temp
+gradio_cached_examples/
+flagged/
