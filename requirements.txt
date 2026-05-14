@@ -1,6 +1,18 @@
-# ─── Core ML / RVC ───────────────────────────────────────────────────────────
-torch>=2.0.0
-torchaudio>=2.0.0
+# ─── Build tools (must install first on Python 3.14) ─────────────────────────
+setuptools>=70.0.0
+wheel>=0.43.0
+
+# ─── Core ML ─────────────────────────────────────────────────────────────────
+# torch/torchaudio: use nightly or CPU wheels for Python 3.14
+# Install separately: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+# (see install instructions in README)
+numpy>=2.0.0           # 2.x has pre-built Python 3.14 wheels
+scipy>=1.13.0          # 1.13+ has Python 3.14 wheels
+
+# ─── RVC Inference ───────────────────────────────────────────────────────────
+# rvc-python has no Python 3.14 wheel; install with build isolation disabled:
+# pip install rvc-python --no-build-isolation
+# (the install script handles this automatically)
 rvc-python
 
 # ─── Vocal Separation ────────────────────────────────────────────────────────
@@ -9,10 +21,8 @@ demucs>=4.0.0
 # ─── Audio I/O & Processing ──────────────────────────────────────────────────
 soundfile>=0.12.1
 pydub>=0.25.1
-librosa>=0.10.0
+librosa>=0.10.2
 ffmpeg-python>=0.2.0
-numpy>=1.24.0
-scipy>=1.10.0
 
 # ─── Web UI ──────────────────────────────────────────────────────────────────
 gradio>=4.0.0
@@ -20,4 +30,4 @@ gradio>=4.0.0
 # ─── Utilities ───────────────────────────────────────────────────────────────
 tqdm>=4.65.0
 rich>=13.0.0
-huggingface_hub>=0.20.0
+huggingface_hub>=0.23.0
